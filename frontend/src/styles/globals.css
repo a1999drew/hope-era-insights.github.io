@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: theme('colors.paper.DEFAULT');
+  --surface: rgba(255, 255, 255, 0.6);
+  --surface-solid: theme('colors.paper.soft');
+  --border: rgba(10, 13, 12, 0.08);
+  --text: theme('colors.ink.DEFAULT');
+  --text-muted: theme('colors.slate.DEFAULT');
+}
+
+.dark {
+  --bg: theme('colors.ink.DEFAULT');
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-solid: theme('colors.ink.soft');
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #F2F5F3;
+  --text-muted: theme('colors.ink.muted');
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background-color: theme('colors.jade.DEFAULT');
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 999px;
+}
+
+@layer components {
+  .glass-panel {
+    background-color: var(--surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+  }
+
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  .tabular {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-jade px-5 py-2.5
+      font-display font-medium text-white shadow-glow-jade transition-all duration-200
+      hover:bg-jade-deep hover:shadow-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl glass-panel px-5 py-2.5
+      font-display font-medium text-[var(--text)] transition-all duration-200
+      hover:border-jade/40 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2
+      font-display text-sm font-medium text-muted transition-colors duration-200
+      hover:text-[var(--text)];
+  }
+
+  .card {
+    @apply glass-panel rounded-xl2 shadow-glass-sm;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg glass-panel px-3.5 py-2.5 text-sm text-[var(--text)]
+      placeholder:text-muted focus:border-jade/50 focus:outline-none focus:ring-2 focus:ring-jade/20;
+  }
+
+  .chip-settle {
+    animation: settle 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
